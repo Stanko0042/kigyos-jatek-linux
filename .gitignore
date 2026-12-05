@@ -1,0 +1,35 @@
+# Claude Code – helyi utasítások és beállítások (nem kerülnek a repóba)
+CLAUDE.md
+.claude/
+
+# Fordítási eredmények
+*.o
+*.d
+build/
+snake
+
+# Futás közben keletkező adatok
+scores.txt
+
+# Python
+__pycache__/
+*.pyc
+
+# LaTeX segédfájlok (a docs/ mappában)
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Szerkesztő és rendszer
+.vscode/
+*.swp
+*~
+.DS_Store
+# Játékeredmények (helyi adat, nem forráskód)
+scores.txt
+scores.txt.tmp
+bszf-kigyos-jatek/
