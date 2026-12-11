@@ -1,23 +1,15 @@
 # Kipróbálás az igazi kártyán (STK3700)
 
-Az igazi hardveren még semmi nem futott (csak szimulátorral teszteltünk), ezért
-minden eltérés hasznos információ. A végén töltsd ki a
-[visszajelző táblázatot](#6-visszajelzés).
+Ez a leírás lépésről lépésre végigvezet a firmware feltöltésén és a
+rendszer kipróbálásán. Minden lépésnél le van írva, mit kell látni.
 
 ## 1. A firmware feltöltése
 
-1. A módosított firmware a fork **`uart-protokoll`** ágán van. A saját
-   `bszf-kigyos-jatek` mappádban:
-   ```sh
-   git remote add fork https://github.com/Stanko0042/bszf-kigyos-jatek.git
-   git fetch fork
-   git checkout -b uart-protokoll fork/uart-protokoll
-   ```
-   (Visszaváltás a régi kódra: `git checkout main`.) Új fájlok: `uart.c/.h`,
-   `protocol.c/.h`; a Studióban **Refresh**, hogy lássa őket.
+1. Simplicity Studióban: **File → Import**, majd a repó `firmware/`
+   mappájának megnyitása meglévő projektként.
 2. Fordítás a **Debug** konfigurációval (a Release-ből ki van zárva az `app.c`).
 3. Feltöltés, majd futtatás.
-4. **Önálló próba (PC-program nélkül)** – az eredeti játék működjön ugyanúgy:
+4. **Önálló próba (PC-program nélkül)** – a játék a kártyán önmagában is működik:
 
    | Mit csinálj | Mit kell látni |
    |---|---|
@@ -35,7 +27,7 @@ minden eltérés hasznos információ. A végén töltsd ki a
 
 ```sh
 sudo apt install build-essential libncurses-dev picocom
-cd hazi
+cd kigyos-jatek-linux
 make            # elvárt: hiba és figyelmeztetés nélkül létrejön a ./snake
 ```
 
@@ -97,7 +89,7 @@ Most gépeld be a parancsokat (mindegyik után Enter). Nem baj, ha közben
 | `FOO` vagy `CFG SPEED 99` | **semmi** nem történik (a hibás parancsot eldobja) |
 | BTN0, BTN1, csúszka | ugyanúgy működnek, és a `STATE`/`SNAKE` sorokban látszik a változás |
 
-**Ha semmi nem jön:** lásd a [Hibaelhárítás](#7-hibaelhárítás) részt.
+**Ha semmi nem jön:** lásd a [Hibaelhárítás](#6-hibaelhárítás) részt.
 
 Zárd be a picocom-ot, mielőtt továbblépsz (egyszerre csak egy program használhatja a portot).
 
@@ -119,8 +111,7 @@ make test-board
 MINDEN OK: 23/23 ellenőrzés sikeres
 ```
 
-Ha valamelyik ellenőrzés nem sikerül, `HIBA:` kezdetű sor jelzi. A teljes
-kimenetet másold be a visszajelzésbe.
+Ha valamelyik ellenőrzés nem sikerül, `HIBA:` kezdetű sor jelzi.
 
 ---
 
@@ -154,33 +145,9 @@ Menü: **fel/le** = választás, **Enter** = kiválasztás, **Esc** = vissza, **
 | 5.15 | dugd vissza | pár másodperc múlva „Kartya ujra csatlakoztatva”, újra megy minden (ModemManager miatt lehet ~10 mp) |
 | 5.16 | Ctrl+C | a program kilép, a terminál rendben marad (látszik a kurzor, működik a gépelés) |
 
-**Képek a dokumentációhoz:** ha lehet, készíts pár fotót a kártyáról játék
-közben (LCD), és képernyőképet a programról (menü, játék, ranglista).
-
 ---
 
-## 6. Visszajelzés
-
-Másold ki ezt a táblázatot, és töltsd ki (✅ / ❌ + megjegyzés). A ❌-nál
-írd le, mit csinált helyette, és ha van, a hibaüzenetet vagy a kimenetet.
-
-| Pont | Eredmény | Megjegyzés |
-|---|---|---|
-| 1.2 Fordítás (hibák, figyelmeztetések) | | |
-| 1.4 Önálló játék a kártyán (BTN0, BTN1, csúszka iránya, evés, vége) | | |
-| 2. `ls /dev/ttyACM*` – milyen nevű a port | | |
-| 3. picocom: jönnek-e keretek, működnek-e a parancsok | | |
-| 4. `make test-board` (hány / 23) | | |
-| 5.1–5.4 Játék a billentyűzetről | | |
-| 5.5–5.7 Kártya kezelőszervei a programmal | | |
-| 5.8–5.10 Pont, hossz, ranglista | | |
-| 5.11 Beállítások | | |
-| 5.12–5.13 Menü ↔ kártya | | |
-| 5.14–5.16 Kábel ki/be, Ctrl+C | | |
-
----
-
-## 7. Hibaelhárítás
+## 6. Hibaelhárítás
 
 | Tünet | Lehetséges ok és teendő |
 |---|---|

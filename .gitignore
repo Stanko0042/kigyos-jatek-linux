@@ -1,7 +1,3 @@
-# Claude Code – helyi utasítások és beállítások (nem kerülnek a repóba)
-CLAUDE.md
-.claude/
-
 # Fordítási eredmények
 *.o
 *.d
@@ -15,7 +11,7 @@ scores.txt
 __pycache__/
 *.pyc
 
-# LaTeX segédfájlok (a docs/ mappában)
+# LaTeX segédfájlok
 *.aux
 *.log
 *.out
@@ -32,4 +28,3 @@ __pycache__/
 # Játékeredmények (helyi adat, nem forráskód)
 scores.txt
 scores.txt.tmp
-bszf-kigyos-jatek/

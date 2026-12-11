@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kártyaszimulátor: az STK3700 kártyát és a firmware-t utánozza egy (virtuális) soros porton.
 
-A játékszabályok a firmware-ével (bszf-kigyos-jatek/) azonosak, a protokollt
+A játékszabályok a firmware-ével (firmware/) azonosak, a protokollt
 a docs/protokoll.md írja le:
 
   - a pálya 8×3 pont, a kígyó a pontok közötti szakaszokon halad;

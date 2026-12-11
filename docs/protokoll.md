@@ -6,7 +6,7 @@ Ez a dokumentum a közös szerződés a két oldal között. Ugyanez alapján k�
 
 - a Linux program (`src/protocol.c`),
 - a kártyaszimulátor (`tools/fake_board.py`),
-- a firmware (`bszf-kigyos-jatek/`).
+- a firmware (`firmware/`).
 
 Ha valamelyik oldal eltér tőle, előbb ezt a dokumentumot kell módosítani.
 

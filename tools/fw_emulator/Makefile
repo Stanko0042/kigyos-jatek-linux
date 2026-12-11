@@ -1,6 +1,6 @@
 # Makefile – a firmware-emulátor fordítása (a firmware logikája a PC-n)
 #
-# A bszf-kigyos-jatek/ valódi forrásait fordítja le, a hardverfüggő részek
+# A firmware/ valódi forrásait fordítja le, a hardverfüggő részek
 # helyett a stub/ fejlécekkel és a host_hw.c-vel.
 #
 # Használat (ebből a mappából):
@@ -16,7 +16,7 @@ CC      := gcc
 CFLAGS  := -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -g
 
 # Ha a firmware máshol van: make FW_DIR=/útvonal/a/firmware-hez
-FW_DIR  ?= ../../bszf-kigyos-jatek
+FW_DIR  ?= ../../firmware
 BUILD   := build
 TARGET  := $(BUILD)/fw_emulator
 
